@@ -1,13 +1,30 @@
-name: First Workflow
+# name: First Workflow
 
-on:
-  push:
-    branches: [ main ]
+# on:
+#   push:
+#     branches: [ main ]
+
+# jobs:
+#   demoJob:
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Greetings
+#         run: echo "Hello World"
+
+
+
+# Schedule workflow
+name: Schedule Workflow
+
+on: 
+  schedule:
+    - cron: "0 0 * * *"  
 
 jobs:
-  demoJob:
+  run-script:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Greetings
-        run: echo "Hello World"
+      - name: Print message
+        run: echo "Task scheduled at 12:00 am"
